@@ -7,6 +7,10 @@ const ANIMATION = {
 export default function App() {
   const translateX = new Animated.Value(-120);
 
+  const slide = () => {
+    translateX.setValue(120);
+  };
+
   return (
     <View style={styles.container}>
       <Animated.Image
@@ -18,7 +22,7 @@ export default function App() {
         }}
       />
       <View style={styles.controlsContainer}>
-        <Button title="Slide ▶" onPress={() => alert("Button pressed!")} />
+        <Button title="Slide ▶" onPress={slide} />
       </View>
     </View>
   );
