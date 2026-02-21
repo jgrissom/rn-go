@@ -5,7 +5,7 @@ const ANIMATION = {
 };
 
 export default function App() {
-  const translateX = new Animated.Value(0);
+  const translateX = new Animated.Value(-120);
 
   return (
     <View style={styles.container}>
