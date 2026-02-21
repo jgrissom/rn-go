@@ -1,4 +1,4 @@
-import { StyleSheet, View, Image } from "react-native";
+import { StyleSheet, View, Animated } from "react-native";
 
 const ANIMATION = {
   imageHeight: 150,
@@ -7,7 +7,7 @@ const ANIMATION = {
 export default function App() {
   return (
     <View style={styles.container}>
-      <Image
+      <Animated.Image
         source={require("./assets/character.png")}
         resizeMode="contain"
         style={{ height: ANIMATION.imageHeight }}
