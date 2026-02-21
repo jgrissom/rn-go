@@ -2,10 +2,11 @@ import { StyleSheet, View, Animated, Button } from "react-native";
 
 const ANIMATION = {
   imageHeight: 150,
+  distance: 100,
 };
 
 export default function App() {
-  const translateX = new Animated.Value(-120);
+  const translateX = new Animated.Value(100);
 
   const slide = (slideDistance) => {
     translateX.setValue(slideDistance);
@@ -23,8 +24,8 @@ export default function App() {
       />
       <View style={styles.controlsContainer}>
         <View style={styles.buttonRow}>
-          <Button title="◀ Slide" onPress={() => slide(-120)} />
-          <Button title="Slide ▶" onPress={() => slide(120)} />
+          <Button title="◀ Slide" onPress={() => slide(-ANIMATION.distance)} />
+          <Button title="Slide ▶" onPress={() => slide(ANIMATION.distance)} />
         </View>
       </View>
     </View>
