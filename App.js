@@ -5,6 +5,8 @@ const ANIMATION = {
 };
 
 export default function App() {
+  const translateX = new Animated.Value(0);
+
   return (
     <View style={styles.container}>
       <Animated.Image
@@ -12,7 +14,7 @@ export default function App() {
         resizeMode="contain"
         style={{
           height: ANIMATION.imageHeight,
-          transform: [{ translateX: 50 }],
+          transform: [{ translateX: translateX }],
         }}
       />
       <View style={styles.controlsContainer}></View>
