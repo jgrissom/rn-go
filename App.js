@@ -7,8 +7,8 @@ const ANIMATION = {
 export default function App() {
   const translateX = new Animated.Value(-120);
 
-  const slide = () => {
-    translateX.setValue(120);
+  const slide = (slideDistance) => {
+    translateX.setValue(slideDistance);
   };
 
   return (
@@ -22,7 +22,7 @@ export default function App() {
         }}
       />
       <View style={styles.controlsContainer}>
-        <Button title="Slide ▶" onPress={slide} />
+        <Button title="Slide ▶" onPress={() => slide(120)} />
       </View>
     </View>
   );
