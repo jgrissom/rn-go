@@ -1,4 +1,4 @@
-import { StyleSheet, View, Animated } from "react-native";
+import { StyleSheet, View, Animated, Button } from "react-native";
 
 const ANIMATION = {
   imageHeight: 150,
@@ -17,7 +17,9 @@ export default function App() {
           transform: [{ translateX: translateX }],
         }}
       />
-      <View style={styles.controlsContainer}></View>
+      <View style={styles.controlsContainer}>
+        <Button title="Slide ▶" onPress={() => alert("Button pressed!")} />
+      </View>
     </View>
   );
 }
