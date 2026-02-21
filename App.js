@@ -10,7 +10,11 @@ export default function App() {
   const translateX = new Animated.Value(100);
 
   const slide = (slideDistance) => {
-    translateX.setValue(slideDistance);
+    Animated.timing(translateX, {
+      toValue: slideDistance,
+      duration: 400,
+      useNativeDriver: true,
+    }).start();
   };
 
   return (
