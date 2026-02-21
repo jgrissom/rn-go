@@ -5,6 +5,7 @@ export default function App() {
     <View style={styles.container}>
       <Image
         source={require("./assets/character.png")}
+        resizeMode="contain"
         style={{ height: 120 }}
       />
       <View style={styles.controlsContainer}></View>
