@@ -3,6 +3,7 @@ import { StyleSheet, View, Animated, Button, Platform } from "react-native";
 const ANIMATION = {
   imageHeight: 150,
   distance: 100,
+  duration: 400,
 };
 const SLIDE = { right: ANIMATION.distance, left: -ANIMATION.distance };
 
@@ -12,7 +13,7 @@ export default function App() {
   const slide = (slideDistance) => {
     Animated.timing(translateX, {
       toValue: slideDistance,
-      duration: 400,
+      duration: ANIMATION.duration,
       useNativeDriver: Platform.OS !== "web" ? true : false,
     }).start();
   };
