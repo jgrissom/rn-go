@@ -22,7 +22,10 @@ export default function App() {
         }}
       />
       <View style={styles.controlsContainer}>
-        <Button title="Slide ▶" onPress={() => slide(120)} />
+        <View style={styles.buttonRow}>
+          <Button title="◀ Slide" onPress={() => slide(-120)} />
+          <Button title="Slide ▶" onPress={() => slide(120)} />
+        </View>
       </View>
     </View>
   );
@@ -45,5 +48,11 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     minHeight: 220,
     width: "100%",
+  },
+  buttonRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    width: "100%",
+    marginTop: 10,
   },
 });
