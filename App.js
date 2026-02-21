@@ -6,6 +6,7 @@ const ANIMATION = {
   duration: 400,
 };
 const SLIDE = { right: ANIMATION.distance, left: -ANIMATION.distance };
+const USE_NATIVE_DRIVER = Platform.OS !== "web";
 
 export default function App() {
   const translateX = new Animated.Value(100);
@@ -14,7 +15,7 @@ export default function App() {
     Animated.timing(translateX, {
       toValue: slideDistance,
       duration: ANIMATION.duration,
-      useNativeDriver: Platform.OS !== "web" ? true : false,
+      useNativeDriver: USE_NATIVE_DRIVER,
     }).start();
   };
 
