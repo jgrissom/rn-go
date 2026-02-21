@@ -4,6 +4,7 @@ const ANIMATION = {
   imageHeight: 150,
   distance: 100,
 };
+const SLIDE = { right: ANIMATION.distance, left: -ANIMATION.distance };
 
 export default function App() {
   const translateX = new Animated.Value(100);
@@ -24,8 +25,8 @@ export default function App() {
       />
       <View style={styles.controlsContainer}>
         <View style={styles.buttonRow}>
-          <Button title="◀ Slide" onPress={() => slide(-ANIMATION.distance)} />
-          <Button title="Slide ▶" onPress={() => slide(ANIMATION.distance)} />
+          <Button title="◀ Slide" onPress={() => slide(SLIDE.left)} />
+          <Button title="Slide ▶" onPress={() => slide(SLIDE.right)} />
         </View>
       </View>
     </View>
