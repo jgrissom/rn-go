@@ -1,4 +1,11 @@
-import { StyleSheet, View, Animated, Button, Platform } from "react-native";
+import {
+  StyleSheet,
+  View,
+  Animated,
+  Easing,
+  Button,
+  Platform,
+} from "react-native";
 
 const ANIMATION = {
   imageHeight: 150,
@@ -15,6 +22,8 @@ export default function App() {
     Animated.timing(translateX, {
       toValue: slideDistance,
       duration: ANIMATION.duration,
+      // quad | cubic | bounce | ease | elastic(1) | circle | exp | sin
+      easing: Easing.sin,
       useNativeDriver: USE_NATIVE_DRIVER,
     }).start();
   };
