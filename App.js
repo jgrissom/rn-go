@@ -1,7 +1,11 @@
 import { StyleSheet, View } from "react-native";
 
 export default function App() {
-  return <View style={styles.container}></View>;
+  return (
+    <View style={styles.container}>
+      <View style={styles.controlsContainer}></View>
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
@@ -11,5 +15,15 @@ const styles = StyleSheet.create({
     justifyContent: "flex-end",
     backgroundColor: "#bef0ff",
     paddingTop: 200,
+  },
+  controlsContainer: {
+    backgroundColor: "#E7D9E6",
+    paddingBottom: 20,
+    paddingTop: 10,
+    paddingHorizontal: 20,
+    borderTopColor: "#888098",
+    borderTopWidth: 1,
+    minHeight: 220,
+    width: "100%",
   },
 });
