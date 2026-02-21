@@ -10,7 +10,10 @@ export default function App() {
       <Animated.Image
         source={require("./assets/character.png")}
         resizeMode="contain"
-        style={{ height: ANIMATION.imageHeight }}
+        style={{
+          height: ANIMATION.imageHeight,
+          transform: [{ translateX: 50 }],
+        }}
       />
       <View style={styles.controlsContainer}></View>
     </View>
