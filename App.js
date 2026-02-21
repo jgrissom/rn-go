@@ -6,6 +6,7 @@ import {
   Button,
   Platform,
 } from "react-native";
+import { useRef } from "react";
 
 const ANIMATION = {
   imageHeight: 150,
@@ -16,11 +17,11 @@ const SLIDE = { right: ANIMATION.distance, left: -ANIMATION.distance };
 const USE_NATIVE_DRIVER = Platform.OS !== "web";
 
 export default function App() {
-  const translateX = new Animated.Value(100);
+  const translateX = useRef(new Animated.Value(0)).current;
 
   const slide = (slideDistance) => {
     Animated.timing(translateX, {
-      toValue: slideDistance,
+      toValue: translateX._value + slideDistance,
       duration: ANIMATION.duration,
       // quad | cubic | bounce | ease | elastic(1) | circle | exp | sin
       easing: Easing.sin,
@@ -35,7 +36,7 @@ export default function App() {
         resizeMode="contain"
         style={{
           height: ANIMATION.imageHeight,
-          transform: [{ translateX: translateX }],
+          transform: [{ translateX }],
         }}
       />
       <View style={styles.controlsContainer}>
