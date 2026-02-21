@@ -3,7 +3,10 @@ import { StyleSheet, View, Image } from "react-native";
 export default function App() {
   return (
     <View style={styles.container}>
-      <Image source={require("./assets/character.png")} />
+      <Image
+        source={require("./assets/character.png")}
+        style={{ height: 120 }}
+      />
       <View style={styles.controlsContainer}></View>
     </View>
   );
