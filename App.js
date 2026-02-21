@@ -1,4 +1,4 @@
-import { StyleSheet, View, Animated, Button } from "react-native";
+import { StyleSheet, View, Animated, Button, Platform } from "react-native";
 
 const ANIMATION = {
   imageHeight: 150,
@@ -13,7 +13,7 @@ export default function App() {
     Animated.timing(translateX, {
       toValue: slideDistance,
       duration: 400,
-      useNativeDriver: true,
+      useNativeDriver: Platform.OS !== "web" ? true : false,
     }).start();
   };
 
