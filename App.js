@@ -55,10 +55,6 @@ export default function App() {
           <Button title="◀ Slide" onPress={() => slide(SLIDE.left)} />
           <Button title="Slide ▶" onPress={() => slide(SLIDE.right)} />
         </View>
-        <View style={styles.buttonRow}>
-          <Button title="◀ Face" onPress={() => setFacing(-1)} />
-          <Button title="Face ▶" onPress={() => setFacing(1)} />
-        </View>
       </View>
     </View>
   );
