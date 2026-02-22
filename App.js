@@ -40,6 +40,17 @@ export default function App() {
       ...settings,
     });
 
+  const animateJump = () =>
+    Animated.sequence([
+      animate(translateY, translateY._value - ANIMATION.jumpHeight, {
+        duration: ANIMATION.duration * 0.6,
+      }),
+      animate(translateY, translateY._value, {
+        duration: ANIMATION.duration * 0.4,
+        easing: Easing.bounce,
+      }),
+    ]);
+
   const slide = (slideDistance) => {
     setFacing(slideDistance);
     animate(translateX, translateX._value + slideDistance).start();
@@ -59,15 +70,6 @@ export default function App() {
   const jump = () => {
     if (flags.isJumping) return;
     flags.isJumping = true;
-    Animated.sequence([
-      animate(translateY, translateY._value - ANIMATION.jumpHeight, {
-        duration: ANIMATION.duration * 0.6,
-      }),
-      animate(translateY, translateY._value, {
-        duration: ANIMATION.duration * 0.4,
-        easing: Easing.bounce,
-      }),
-    ]).start(() => (flags.isJumping = false));
   };
 
   useEffect(() => {
