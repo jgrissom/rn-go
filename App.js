@@ -27,6 +27,7 @@ export default function App() {
   });
 
   const slide = (slideDistance) => {
+    setFacing(slideDistance);
     Animated.timing(translateX, {
       toValue: translateX._value + slideDistance,
       duration: ANIMATION.duration,
