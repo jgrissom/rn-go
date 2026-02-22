@@ -20,6 +20,7 @@ const FACE = { right: 0, left: 180 };
 const USE_NATIVE_DRIVER = Platform.OS !== "web";
 
 export default function App() {
+  const flags = useRef({ isJumping: false }).current;
   const startY = -Dimensions.get("window").height;
   const translateY = useRef(new Animated.Value(startY)).current;
   const translateX = useRef(new Animated.Value(0)).current;
@@ -56,6 +57,8 @@ export default function App() {
   };
 
   const jump = () => {
+    if (flags.isJumping) return;
+    flags.isJumping = true;
     Animated.sequence([
       animate(translateY, translateY._value - ANIMATION.jumpHeight, {
         duration: ANIMATION.duration * 0.6,
@@ -64,7 +67,7 @@ export default function App() {
         duration: ANIMATION.duration * 0.4,
         easing: Easing.bounce,
       }),
-    ]).start();
+    ]).start(() => (flags.isJumping = false));
   };
 
   useEffect(() => {
