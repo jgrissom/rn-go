@@ -60,6 +60,9 @@ export default function App() {
       animate(translateY, translateY._value - ANIMATION.jumpHeight, {
         duration: ANIMATION.duration * 0.6,
       }),
+      animate(translateY, translateY._value, {
+        duration: ANIMATION.duration * 0.4,
+      }),
     ]).start();
   };
 
