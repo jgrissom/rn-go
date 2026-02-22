@@ -14,10 +14,17 @@ const ANIMATION = {
   duration: 400,
 };
 const SLIDE = { right: ANIMATION.distance, left: -ANIMATION.distance };
+const FACE = { right: 0, left: 180 };
 const USE_NATIVE_DRIVER = Platform.OS !== "web";
 
 export default function App() {
   const translateX = useRef(new Animated.Value(0)).current;
+  const rotateY = useRef(new Animated.Value(0)).current;
+
+  const rotateYStyles = rotateY.interpolate({
+    inputRange: [FACE.right, FACE.left],
+    outputRange: ["0deg", "180deg"],
+  });
 
   const slide = (slideDistance) => {
     Animated.timing(translateX, {
@@ -29,6 +36,9 @@ export default function App() {
     }).start();
   };
 
+  const setFacing = (distance) =>
+    rotateY.setValue(distance > 0 ? FACE.right : FACE.left);
+
   return (
     <View style={styles.container}>
       <Animated.Image
@@ -36,13 +46,17 @@ export default function App() {
         resizeMode="contain"
         style={{
           height: ANIMATION.imageHeight,
-          transform: [{ translateX }],
+          transform: [{ translateX }, { rotateY: rotateYStyles }],
         }}
       />
       <View style={styles.controlsContainer}>
         <View style={styles.buttonRow}>
           <Button title="◀ Slide" onPress={() => slide(SLIDE.left)} />
           <Button title="Slide ▶" onPress={() => slide(SLIDE.right)} />
+        </View>
+        <View style={styles.buttonRow}>
+          <Button title="◀ Face" onPress={() => setFacing(-1)} />
+          <Button title="Face ▶" onPress={() => setFacing(1)} />
         </View>
       </View>
     </View>
