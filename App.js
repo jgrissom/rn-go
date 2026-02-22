@@ -13,6 +13,7 @@ const ANIMATION = {
   imageHeight: 150,
   distance: 100,
   duration: 400,
+  jumpHeight: 200,
 };
 const SLIDE = { right: ANIMATION.distance, left: -ANIMATION.distance };
 const FACE = { right: 0, left: 180 };
@@ -54,6 +55,12 @@ export default function App() {
     }).start();
   };
 
+  const jump = () => {
+    animate(translateY, translateY._value - ANIMATION.jumpHeight, {
+      duration: ANIMATION.duration * 0.6,
+    }).start();
+  };
+
   useEffect(() => {
     drop();
   }, []);
@@ -75,6 +82,7 @@ export default function App() {
       <View style={styles.controlsContainer}>
         <View style={styles.buttonRow}>
           <Button title="◀ Slide" onPress={() => slide(SLIDE.left)} />
+          <Button title="Jump" onPress={jump} />
           <Button title="Slide ▶" onPress={() => slide(SLIDE.right)} />
         </View>
       </View>
