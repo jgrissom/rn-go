@@ -26,15 +26,18 @@ export default function App() {
     outputRange: ["0deg", "180deg"],
   });
 
-  const slide = (slideDistance) => {
-    setFacing(slideDistance);
-    Animated.timing(translateX, {
-      toValue: translateX._value + slideDistance,
+  const animate = (value, toValue, settings) =>
+    Animated.timing(value, {
+      toValue,
       duration: ANIMATION.duration,
-      // quad | cubic | bounce | ease | elastic(1) | circle | exp | sin
       easing: Easing.sin,
       useNativeDriver: USE_NATIVE_DRIVER,
-    }).start();
+      ...settings,
+    });
+
+  const slide = (slideDistance) => {
+    setFacing(slideDistance);
+    animate(translateX, translateX._value + slideDistance).start();
   };
 
   const setFacing = (distance) =>
