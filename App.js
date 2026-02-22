@@ -62,6 +62,7 @@ export default function App() {
       }),
       animate(translateY, translateY._value, {
         duration: ANIMATION.duration * 0.4,
+        easing: Easing.bounce,
       }),
     ]).start();
   };
