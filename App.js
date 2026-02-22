@@ -5,6 +5,7 @@ import {
   Easing,
   Button,
   Platform,
+  Dimensions,
 } from "react-native";
 import { useRef } from "react";
 
@@ -18,6 +19,7 @@ const FACE = { right: 0, left: 180 };
 const USE_NATIVE_DRIVER = Platform.OS !== "web";
 
 export default function App() {
+  console.log("Screen height:", Dimensions.get("window").height);
   const startY = -300;
   const translateY = useRef(new Animated.Value(startY)).current;
   const translateX = useRef(new Animated.Value(0)).current;
