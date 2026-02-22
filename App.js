@@ -56,9 +56,11 @@ export default function App() {
   };
 
   const jump = () => {
-    animate(translateY, translateY._value - ANIMATION.jumpHeight, {
-      duration: ANIMATION.duration * 0.6,
-    }).start();
+    Animated.sequence([
+      animate(translateY, translateY._value - ANIMATION.jumpHeight, {
+        duration: ANIMATION.duration * 0.6,
+      }),
+    ]).start();
   };
 
   useEffect(() => {
