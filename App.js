@@ -7,7 +7,7 @@ import {
   Platform,
   Dimensions,
 } from "react-native";
-import { useRef } from "react";
+import { useRef, useEffect } from "react";
 
 const ANIMATION = {
   imageHeight: 150,
@@ -45,6 +45,17 @@ export default function App() {
 
   const setFacing = (distance) =>
     rotateY.setValue(distance > 0 ? FACE.right : FACE.left);
+
+  const drop = () => {
+    animate(translateY, 0, {
+      duration: ANIMATION.duration * 2.5,
+      easing: Easing.bounce,
+    }).start();
+  };
+
+  useEffect(() => {
+    drop();
+  }, []);
 
   return (
     <View style={styles.container}>
