@@ -18,6 +18,8 @@ const FACE = { right: 0, left: 180 };
 const USE_NATIVE_DRIVER = Platform.OS !== "web";
 
 export default function App() {
+  const startY = -300;
+  const translateY = useRef(new Animated.Value(startY)).current;
   const translateX = useRef(new Animated.Value(0)).current;
   const rotateY = useRef(new Animated.Value(0)).current;
 
@@ -50,7 +52,11 @@ export default function App() {
         resizeMode="contain"
         style={{
           height: ANIMATION.imageHeight,
-          transform: [{ translateX }, { rotateY: rotateYStyles }],
+          transform: [
+            { translateX },
+            { translateY },
+            { rotateY: rotateYStyles },
+          ],
         }}
       />
       <View style={styles.controlsContainer}>
