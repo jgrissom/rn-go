@@ -50,6 +50,7 @@ export default function App() {
     animate(translateY, 0, {
       duration: ANIMATION.duration * 2.5,
       easing: Easing.bounce,
+      delay: ANIMATION.duration * 2.5,
     }).start();
   };
 
