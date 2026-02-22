@@ -70,6 +70,7 @@ export default function App() {
   const jump = () => {
     if (flags.isJumping) return;
     flags.isJumping = true;
+    animateJump().start(() => (flags.isJumping = false));
   };
 
   useEffect(() => {
