@@ -75,6 +75,7 @@ export default function App() {
 
   const jumpAndSlide = (slideDistance) => {
     setFacing(slideDistance);
+    animateJump().start();
   };
 
   useEffect(() => {
