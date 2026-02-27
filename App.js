@@ -77,7 +77,7 @@ export default function App() {
     if (flags.isJumping) return;
     flags.isJumping = true;
     setFacing(slideDistance);
-    animateJump().start(() => (flags.isJumping = false));
+    Animated.parallel([animateJump()]).start(() => (flags.isJumping = false));
   };
 
   useEffect(() => {
