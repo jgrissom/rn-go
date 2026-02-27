@@ -74,8 +74,10 @@ export default function App() {
   };
 
   const jumpAndSlide = (slideDistance) => {
+    if (flags.isJumping) return;
+    flags.isJumping = true;
     setFacing(slideDistance);
-    animateJump().start();
+    animateJump().start(() => (flags.isJumping = false));
   };
 
   useEffect(() => {
