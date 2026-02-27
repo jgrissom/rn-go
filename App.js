@@ -73,6 +73,10 @@ export default function App() {
     animateJump().start(() => (flags.isJumping = false));
   };
 
+  const jumpAndSlide = (slideDistance) => {
+    setFacing(slideDistance);
+  };
+
   useEffect(() => {
     drop();
   }, []);
@@ -96,6 +100,10 @@ export default function App() {
           <Button title="◀ Slide" onPress={() => slide(SLIDE.left)} />
           <Button title="Jump" onPress={jump} />
           <Button title="Slide ▶" onPress={() => slide(SLIDE.right)} />
+        </View>
+        <View style={styles.buttonRow}>
+          <Button title="◀ Jump" onPress={() => jumpAndSlide(SLIDE.left)} />
+          <Button title="Jump ▶" onPress={() => jumpAndSlide(SLIDE.right)} />
         </View>
       </View>
     </View>
