@@ -25,6 +25,7 @@ export default function App() {
   const translateY = useRef(new Animated.Value(startY)).current;
   const translateX = useRef(new Animated.Value(0)).current;
   const rotateY = useRef(new Animated.Value(0)).current;
+  const opacity = useRef(new Animated.Value(1)).current;
 
   const rotateYStyles = rotateY.interpolate({
     inputRange: [FACE.right, FACE.left],
@@ -84,6 +85,8 @@ export default function App() {
     ]).start(() => (flags.isJumping = false));
   };
 
+  const toggleOpacity = () => animate(opacity, 0).start();
+
   useEffect(() => {
     drop();
   }, []);
@@ -95,6 +98,7 @@ export default function App() {
         resizeMode="contain"
         style={{
           height: ANIMATION.imageHeight,
+          opacity,
           transform: [
             { translateX },
             { translateY },
@@ -110,6 +114,7 @@ export default function App() {
         </View>
         <View style={styles.buttonRow}>
           <Button title="◀ Jump" onPress={() => jumpAndSlide(SLIDE.left)} />
+          <Button title="Hide & Show" onPress={toggleOpacity} />
           <Button title="Jump ▶" onPress={() => jumpAndSlide(SLIDE.right)} />
         </View>
       </View>
