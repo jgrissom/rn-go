@@ -14,9 +14,11 @@ const ANIMATION = {
   distance: 100,
   duration: 400,
   jumpHeight: 200,
+  rotations: 3,
 };
 const SLIDE = { right: ANIMATION.distance, left: -ANIMATION.distance };
 const FACE = { right: 0, left: 180 };
+const FLIP = { front: ANIMATION.rotations, back: -ANIMATION.rotations };
 const USE_NATIVE_DRIVER = Platform.OS !== "web";
 
 export default function App() {
@@ -131,8 +133,8 @@ export default function App() {
           <Button title="Jump ▶" onPress={() => jumpAndSlide(SLIDE.right)} />
         </View>
         <View style={styles.buttonRow}>
-          <Button title="↺ Flip" onPress={() => flip(0)} />
-          <Button title="Flip ↻" onPress={() => flip(1)} />
+          <Button title="↺ Flip" onPress={() => flip(FLIP.back)} />
+          <Button title="Flip ↻" onPress={() => flip(FLIP.front)} />
         </View>
       </View>
     </View>
