@@ -86,7 +86,7 @@ export default function App() {
   };
 
   const toggleOpacity = () => {
-    console.log(opacity._value);
+    console.log(Math.round(opacity._value));
     animate(opacity, opacity._value === 1 ? 0 : 1).start();
   };
 
