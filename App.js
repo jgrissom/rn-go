@@ -14,7 +14,8 @@ const ANIMATION = {
   distance: 100,
   duration: 400,
   jumpHeight: 200,
-  rotations: 3,
+  rotations: 1,
+  rotateElasticity: 1.4,
 };
 const SLIDE = { right: ANIMATION.distance, left: -ANIMATION.distance };
 const FACE = { right: 0, left: 180 };
@@ -99,7 +100,9 @@ export default function App() {
 
   const flip = (value) => {
     rotate.setValue(0);
-    animate(rotate, value).start();
+    animate(rotate, value, {
+      easing: Easing.elastic(ANIMATION.rotateElasticity),
+    }).start();
   };
 
   useEffect(() => {
