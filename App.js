@@ -98,6 +98,7 @@ export default function App() {
     animate(opacity, isHidden ? 1 : 0).start(() => setIsHidden(!isHidden));
 
   const flip = (value) => {
+    rotate.setValue(0);
     animate(rotate, value).start();
   };
 
