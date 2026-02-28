@@ -27,10 +27,16 @@ export default function App() {
   const translateX = useRef(new Animated.Value(0)).current;
   const rotateY = useRef(new Animated.Value(0)).current;
   const opacity = useRef(new Animated.Value(1)).current;
+  const rotate = useRef(new Animated.Value(0)).current;
 
   const rotateYStyles = rotateY.interpolate({
     inputRange: [FACE.right, FACE.left],
     outputRange: ["0deg", "180deg"],
+  });
+
+  const rotateStyles = rotate.interpolate({
+    inputRange: [0, 1],
+    outputRange: ["0deg", "360deg"],
   });
 
   const animate = (value, toValue, settings) =>
@@ -89,6 +95,10 @@ export default function App() {
   const toggleOpacity = () =>
     animate(opacity, isHidden ? 1 : 0).start(() => setIsHidden(!isHidden));
 
+  const flip = (value) => {
+    animate(rotate, value).start();
+  };
+
   useEffect(() => {
     drop();
   }, []);
@@ -105,6 +115,7 @@ export default function App() {
             { translateX },
             { translateY },
             { rotateY: rotateYStyles },
+            { rotate: rotateStyles },
           ],
         }}
       />
@@ -118,6 +129,10 @@ export default function App() {
           <Button title="◀ Jump" onPress={() => jumpAndSlide(SLIDE.left)} />
           <Button title={isHidden ? "Show" : "Hide"} onPress={toggleOpacity} />
           <Button title="Jump ▶" onPress={() => jumpAndSlide(SLIDE.right)} />
+        </View>
+        <View style={styles.buttonRow}>
+          <Button title="↺ Flip" onPress={() => flip(0)} />
+          <Button title="Flip ↻" onPress={() => flip(1)} />
         </View>
       </View>
     </View>
