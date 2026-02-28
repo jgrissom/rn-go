@@ -85,7 +85,8 @@ export default function App() {
     ]).start(() => (flags.isJumping = false));
   };
 
-  const toggleOpacity = () => animate(opacity, 0).start();
+  const toggleOpacity = () =>
+    animate(opacity, opacity._value === 1 ? 0 : 1).start();
 
   useEffect(() => {
     drop();
