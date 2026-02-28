@@ -52,6 +52,7 @@ export default function App() {
     ]);
 
   const slide = (slideDistance) => {
+    if (flags.isJumping) return;
     setFacing(slideDistance);
     animate(translateX, translateX._value + slideDistance).start();
   };
