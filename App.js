@@ -116,7 +116,7 @@ export default function App() {
         </View>
         <View style={styles.buttonRow}>
           <Button title="◀ Jump" onPress={() => jumpAndSlide(SLIDE.left)} />
-          <Button title="Hide & Show" onPress={toggleOpacity} />
+          <Button title={isHidden ? "Show" : "Hide"} onPress={toggleOpacity} />
           <Button title="Jump ▶" onPress={() => jumpAndSlide(SLIDE.right)} />
         </View>
       </View>
