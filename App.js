@@ -138,7 +138,7 @@ export default function App() {
           <Button title={isHidden ? "Show" : "Hide"} onPress={toggleOpacity} />
           <Button title="Jump ▶" onPress={() => jumpAndSlide(SLIDE.right)} />
         </View>
-        <View style={styles.buttonRow}>
+        <View style={[styles.buttonRow, { justifyContent: "center", gap: 8 }]}>
           <Button title="↺ Flip" onPress={() => flip(FLIP.back)} />
           <Button title="Flip ↻" onPress={() => flip(FLIP.front)} />
         </View>
