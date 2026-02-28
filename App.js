@@ -7,7 +7,7 @@ import {
   Platform,
   Dimensions,
 } from "react-native";
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useState } from "react";
 
 const ANIMATION = {
   imageHeight: 150,
@@ -20,6 +20,7 @@ const FACE = { right: 0, left: 180 };
 const USE_NATIVE_DRIVER = Platform.OS !== "web";
 
 export default function App() {
+  const [isHidden, setIsHidden] = useState(false);
   const flags = useRef({ isJumping: false }).current;
   const startY = -Dimensions.get("window").height;
   const translateY = useRef(new Animated.Value(startY)).current;
@@ -86,7 +87,7 @@ export default function App() {
   };
 
   const toggleOpacity = () =>
-    animate(opacity, Math.round(opacity._value) === 1 ? 0 : 1).start();
+    animate(opacity, isHidden ? 1 : 0).start(() => setIsHidden(!isHidden));
 
   useEffect(() => {
     drop();
